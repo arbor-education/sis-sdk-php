@@ -1,0 +1,21 @@
+name: PR Checks
+on:
+  pull_request:
+    types:
+      - labeled
+      - unlabeled
+      - opened
+      - edited
+      - ready_for_review
+      - synchronize
+      - reopened
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  jira-title-and-link:
+    uses: arbor-education/gha.workflows/.github/workflows/pr-jira-check-template.yaml@v3
+    secrets:
+      jira_token: ${{ secrets.JIRA_TOKEN }}
